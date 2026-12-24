@@ -1,0 +1,19 @@
+Eski noutbukni tashlamang — avval diskini tekshiring 💻
+
+OLDIN — HDD: ichida aylanuvchi disk, o'qish tezligi taxminan 150 MB/s
+KEYIN — SSD (SATA): aylanuvchi qismi yo'q, taxminan 500 MB/s
+
+1️⃣ Ctrl + Shift + Esc → Unumdorlik (Производительность) → Disk
+2️⃣ U yerda «HDD» yoki «SSD» deb yozilgan
+3️⃣ HDD bo'lsa — SSD ga almashtirish noutbukni sezilarli tezlashtiradi
+
+🔖 Saqlab qo'ying!
+Sizda qaysi disk ekan? Izohda yozing 👇
+
+Saytda ariza qoldiring — usta 30 daqiqa ichida qo'ng'iroq qilib, modelingizga mos variantni aytadi (havola profilda).
+
+Kompyuter ta'mirlash, Windows o'rnatish, litsenziya — Green IT, Qorovulbozor
+📞 +998 91 448 23 88
+🌐 green-it-service.uz
+
+#ssd #noutbuk #kompyuterustasi #qorovulbozor #buxoro

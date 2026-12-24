@@ -1,0 +1,20 @@
+Telegram'ga SMS kodsiz kirish — Passkey 🔑
+
+1️⃣ Sozlamalar → Maxfiylik va xavfsizlik
+2️⃣ Passkeys bo'limi → yangi passkey yarating
+3️⃣ Barmoq izi, Face ID yoki PIN bilan tasdiqlang
+
+Endi akkauntga kirishda SMS kutmaysiz: kalit telefoningizda saqlanadi.
+
+⚠️ Telegram ogohlantiradi: passkey bo'lsa ham, akkaunt sizdagi faol raqamga ulangan bo'lishi kerak.
+Bo'lim ko'rinmasa — Telegram'ni yangilang. Menyu nomlari ilova tiliga qarab farq qilishi mumkin.
+
+🔖 Saqlab qo'ying! Siz passkey'ni yoqqanmisiz? 👇
+
+Telefon va kompyuterni sozlash bo'yicha yordam — saytda (havola profilda).
+
+Kompyuter ta'mirlash, Windows o'rnatish, litsenziya — Green IT, Qorovulbozor
+📞 +998 91 448 23 88
+🌐 green-it-service.uz
+
+#telegram #passkey #kompyuterustasi #qorovulbozor #buxoro

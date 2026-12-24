@@ -1,0 +1,21 @@
+Windows Home yoki Pro — qaysi biri kerak? 🪟
+
+Pro'da bor, Home'da yo'q:
+1️⃣ BitLocker — diskni to'liq shifrlash va boshqarish
+2️⃣ Remote Desktop — kompyuteringizga masofadan ulanish
+3️⃣ Windows Sandbox — shubhali dasturni alohida muhitda sinash
+
+Xulosa: uy, o'qish va o'yin uchun odatda Home yetarli. Ish, ofis va muhim hujjatlar uchun — Pro.
+
+Versiyangizni bilish: Win + R → winver
+
+🔖 Saqlab qo'ying — kalit olishdan oldin kerak bo'ladi.
+Sizda qaysi versiya? Izohda yozing 👇
+
+Windows kaliti saytda: to'lovdan so'ng darhol beriladi va kabinetingizda saqlanadi (havola profilda).
+
+Kompyuter ta'mirlash, Windows o'rnatish, litsenziya — Green IT, Qorovulbozor
+📞 +998 91 448 23 88
+🌐 green-it-service.uz
+
+#windows #windows11 #kompyuterustasi #qorovulbozor #buxoro

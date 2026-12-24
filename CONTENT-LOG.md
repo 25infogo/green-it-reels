@@ -36,3 +36,20 @@
 
 Не опубликованы (повтор тем 21.11, сняты с расписания 22.11): 21_telegram_himoya, 14_telefon_reklama.
 С 22.11 в подписях роликов 12–29 есть строка «🌐 green-it-service.uz».
+
+## С 25.12.2026: новые форматы (файлы — 2026-12/<slug>.mp4)
+
+На аккаунте также вышли ролики владельца, которых нет в репозитории (темы не повторять): 21.11 ключи Windows и Office (RU), 09.12 печать книжкой в Booklet Printer PRO, 14.12 «Soat 23:00» объективка ночью.
+
+| Публикация | Slug | Тема | Крючок | Формат | Акцент, музыка | Фон | Страница |
+|---|---|---|---|---|---|---|---|
+| 25.12 08:30 | 30_sovuq_noutbuk | Ноутбук с мороза: конденсат, подождать 1 час | Sovuqdan kirib noutbukni darhol yoqmang! | Xato / To'g'ri (split) | голубой, beat 92/1 | clip3 | green-it-service.uz (услуги) |
+| 25.12 10:00 | 31_rezyume_yuborish | Проверка резюме перед отправкой | Rezyumeni yuborishdan oldin | Чек-лист (checklist) | зелёный, beat 104/2 | clip4 | /resume |
+| 25.12 11:30 | 32_office_faolmi | Активирован ли Office (Файл → Учётная запись) | Office'ingiz faolmi? | 1 daqiqada (timer) | золотой, beat 112/3 | clip3 | green-it-service.uz (лицензии) |
+| 25.12 13:00 | 33_yangi_yil_viktorina | Новогодние мошеннические сообщения в Telegram | Qaysi xabar xavfli? | Викторина (quiz) | красный, beat 120/0 | clip5 | green-it-service.uz |
+| 25.12 14:30 | 34_rezyume_yoki_obyektivka | Чем резюме отличается от объективки | Rezyume yoki obyektivka? | Таблица сравнения (table) | голубой+золотой, beat 96/4 | clip5 | /resume |
+| 25.12 16:00 | 35_ssd_oldin_keyin | Замена HDD на SSD | Eski noutbukni tashlamang! | Oldin / Keyin (wipe) | зелёный, beat 108/2 | clip1 | green-it-service.uz (услуги) |
+| 25.12 17:30 | 36_ochgan_fayl_mif | Восстановление удалённых файлов | Savat bo'shatildi. Fayl tamommi? | Mif yoki haqiqat (myth) | золотой, beat 88/1 | clip1 | green-it-service.uz (услуги) |
+| 25.12 19:00 | 37_windows_home_pro | Windows Home и Pro: 3 отличия | Windows Home yoki Pro? | Топ-3 с крупными цифрами (bignum) | голубой, beat 116/3 | clip2 | green-it-service.uz (лицензии) |
+| 25.12 21:15 | 38_rezyumega_yozmang | Какие данные не писать в резюме | Rezyumega bularni yozmang! | Вычёркивание списка (strike) | красный, beat 100/0 | clip4 | /resume |
+| 25.12 22:15 | 39_telegram_passkey | Telegram Passkey: вход без SMS | SMS kodsiz kirish mumkin | Пошагово на макете телефона (phone) | зелёный, beat 94/4 | clip5 | green-it-service.uz |

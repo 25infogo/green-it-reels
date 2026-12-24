@@ -42,7 +42,7 @@ def build(r, vo, out_dir):
         i = int(st * SR); j = min(n, i + len(v)); vtrack[i:j] += v[: j - i]; speech[i:j] = 1
     wh = ",".join(f"{s['t0'] - 0.25:.2f}" for s in r["scenes"][1:])
     mpath = os.path.join(out_dir, f"{slug}.music.wav")
-    subprocess.run(["python3", "beat.py", mpath, f"{r['dur']:.3f}", wh], check=True, capture_output=True)
+    subprocess.run(["python3", "beat.py", mpath, f"{r['dur']:.3f}", wh, *map(str, r.get("beat", ()))], check=True, capture_output=True)
     m, _ = sf.read(mpath, dtype="float32"); m = np.pad(m, (0, max(0, n - len(m))))[:n]
     gain = MUSIC_FREE + (MUSIC_SPEECH - MUSIC_FREE) * np.clip(smooth(speech), 0, 1)
     mix = vtrack * 1.0 + m * gain

@@ -230,6 +230,333 @@ Sizda qaysi belgi bor? 👇
 
 #virus #antivirus {TAGS}"""))
 
+# ─── Новые форматы (formats.py), ежедневные десятки с 25.12.2026 ───
+import formats as F
+SITE = "green-it-service.uz"          # адрес сайта для tags в CTA
+RESUME_PAGE = "green-it-service.uz/resume"
+CTA_NEW = 3.2
+
+def new_reel(slug, accent, hook_bg, beat, scenes, voice, caption):
+    """Сцены перечисляются без времени (len — базовая длина, растягивается под озвучку); accent раздаётся всем сценам.
+    Соседние сцены одного «накопительного» формата (чек-лист, таблица, список, викторина) идут без затухания."""
+    t = 0.0; keep = ("checklist", "table", "strike", "quiz")
+    for i, s in enumerate(scenes):
+        L = s.get("len", CTA_NEW if s["type"] == "cta2" else 3.0 if s["type"] == "hook2" else 3.6)
+        s["t0"], s["t1"] = round(t, 3), round(t + L, 3); t += L
+        s.setdefault("accent", accent)
+        if s["type"] == "cta2": s["len"] = L
+        if i and s["type"] in keep and scenes[i - 1]["type"] == s["type"]:
+            s["hold_in"] = True; scenes[i - 1]["hold_out"] = True
+        if i and s["type"] == "wipe" and scenes[i - 1]["type"] == "wipe": s["prev"] = scenes[i - 1]
+    REELS.append(dict(slug=slug, dur=t, accent=accent, hook_bg=hook_bg, beat=beat, scenes=scenes, voice=voice, caption=caption))
+
+# 25.12 08:30 — Xato / To'g'ri
+new_reel("30_sovuq_noutbuk", F.BLUE, ("clip3.mp4", 0.0), (92, 1), [
+    dict(type="hook2", badge="QISH OGOHLANTIRISHI", lines=[("SOVUQDAN KIRIB", None), ("NOUTBUKNI", None), ("DARHOL YOQMANG!", F.BLUE)], sub="Avval 1 soat kuting", size=112),
+    dict(type="split", h="Ko'chadan kirganda", bad="Kirishi bilan darhol yoqish", good="Kamida 1 soat kutib, keyin yoqish"),
+    dict(type="split", h="Isitish kerakmi?", bad="Fen yoki isitgich bilan qizdirish", good="Xona haroratida o'zi isishini kutish"),
+    dict(type="split", h="Mashinada qoldirish", bad="Tun bo'yi sovuq mashinada", good="Uyga birga olib kirish"),
+    dict(type="cta2", ask="Noutbuk yonmayaptimi?", main="Saytda ariza qoldiring", tags=SITE)],
+  ["Sovuqdan kirib, noutbukni darhol yoqmang!",
+   "Sovuqdan issiqqa kirganda, ichida namlik paydo bo'lishi mumkin. Kamida bir soat kuting, keyin yoqing.",
+   "Fen yoki isitgich bilan qizdirmang. Xona haroratida o'zi isisin.",
+   "Noutbukni tun bo'yi sovuq mashinada qoldirmang. Uyga olib kiring.",
+   "Noutbuk yonmayaptimi? Saytda ariza qoldiring."],
+f"""Sovuqdan kirib, noutbukni darhol yoqmang ❄️
+
+Sovuq noutbuk issiq xonaga kirganda ichida namlik (kondensat) paydo bo'lishi mumkin.
+
+1️⃣ Ko'chadan kirgach, kamida 1 soat kuting — keyin yoqing
+2️⃣ Fen yoki isitgich bilan qizdirmang — o'zi asta-sekin isisin
+3️⃣ Tun bo'yi sovuq mashinada qoldirmang
+
+🔖 Saqlab qo'ying — qishda albatta kerak bo'ladi!
+Siz noutbukni qishda qanday olib yurasiz? Izohda yozing 👇
+
+Noutbuk yonmayaptimi? Saytda ariza qoldiring — usta 30 daqiqa ichida qo'ng'iroq qiladi (havola profilda).
+
+{CONTACT}
+
+#noutbuk #qish {TAGS}""")
+
+# 25.12 10:00 — chek-list
+_ck = [("PDF formatda", "Jadval va shrift siljimaydi"), ("Fayl nomi: Ism_Familiya", "«rezyume(3)» emas"),
+       ("Telefon raqami to'g'ri", "Har bir raqamni qayta o'qing"), ("Xatda lavozim yozilgan", "Ism + qaysi ishga")]
+new_reel("31_rezyume_yuborish", F.LIME, ("clip4.mp4", 7.5), (104, 2), [
+    dict(type="hook2", align="l", enter="slide", badge="CHEK-LIST", lines=[("REZYUMENI", None), ("YUBORISHDAN", None), ("OLDIN", F.LIME)], sub="4 ta narsani tekshiring", size=118),
+    *[dict(type="checklist", h="Yuborishdan oldin", items=_ck, k=i, len=3.0) for i in range(4)],
+    dict(type="cta2", ask="Rezyume hali tayyor emasmi?", main="Telefondan yozing, tayyor PDF oling", tags=RESUME_PAGE)],
+  ["Rezyumeni yuborishdan oldin, to'rt narsani tekshiring.",
+   "Birinchi: fayl pe de ef formatda bo'lsin. Jadval siljimaydi.",
+   "Ikkinchi: fayl nomida ism va familiyangiz tursin.",
+   "Uchinchi: telefon raqamingizni qayta o'qing.",
+   "To'rtinchi: xatda ismingiz va qaysi lavozimga yozayotganingiz bo'lsin.",
+   "Rezyume hali tayyor emasmi? Havola profilda."],
+f"""Rezyumeni yuborishdan oldin 4 ta narsani tekshiring ✅
+
+1️⃣ PDF formatda — jadval va shrift siljimaydi
+2️⃣ Fayl nomi: Ism_Familiya_Rezyume.pdf
+3️⃣ Telefon raqami to'g'ri va faol
+4️⃣ Xatda ismingiz va qaysi lavozimga yozayotganingiz bor
+
+🔖 Saqlab qo'ying — har safar yuborishdan oldin tekshirasiz.
+Siz rezyumeni qayerga yuborasiz: Telegram yoki pochta? 👇
+
+Rezyume hali yo'qmi? Telefondan yozing va tayyor PDF oling:
+👉 {RESUME_PAGE} (havola profilda)
+
+{CONTACT}
+
+#rezyume #ish {TAGS}""")
+
+# 25.12 11:30 — 1 daqiqada (taymer)
+new_reel("32_office_faolmi", F.GOLD, ("clip3.mp4", 4.5), (112, 3), [
+    dict(type="hook2", enter="pop", badge="1 DAQIQADA", lines=[("OFFICE'INGIZ", None), ("FAOLMI?", F.GOLD)], sub="Word o'zi ko'rsatadi", size=132),
+    dict(type="timer", clock=(60, 40), solid=True, h="Word'ni oching", rows=[("Istalgan hujjat bo'ladi", "n")]),
+    dict(type="timer", clock=(40, 20), solid=True, h="Fayl → Hisob", rows=[("Ruscha: Файл → Учётная запись", "n"), ("Inglizcha: File → Account", "n")]),
+    dict(type="timer", clock=(20, 0), solid=True, h="Yozuvni o'qing", rows=[("«Продукт активирован» — Office faol", "g"), ("«Unlicensed Product» — ko'p funksiyalar o'chadi", "r")], len=4.6),
+    dict(type="cta2", ask="Office kaliti kerakmi?", main="Kalit to'lovdan so'ng darhol beriladi", tags=SITE)],
+  ["Ofisingiz faolmi? Bir daqiqada bilib oling.",
+   "Vord dasturini oching. Istalgan hujjat bo'ladi.",
+   "Fayl menyusiga kiring va hisob bo'limini tanlang.",
+   "Yozuvni o'qing. Faollashtirilgan deb tursa, hammasi joyida. Litsenziyasiz deb tursa, ko'p funksiyalar o'chadi.",
+   "Kalit kerakmi? Saytda, to'lovdan so'ng darhol beriladi."],
+f"""Office'ingiz faolmi? 1 daqiqada tekshiring ⏱
+
+1️⃣ Word'ni oching
+2️⃣ Fayl → Hisob (ruscha: Файл → Учётная запись, inglizcha: File → Account)
+3️⃣ Yozuvni o'qing:
+✅ «Продукт активирован» / «Product Activated» — Office faol
+❌ «Unlicensed Product» — tahrirlash va boshqa ko'p funksiyalar o'chadi
+
+🔖 Saqlab qo'ying!
+Sizda qaysi yozuv chiqdi? Izohda yozing 👇
+
+Office kaliti saytda: to'lovdan so'ng darhol beriladi va kabinetingizda saqlanadi (havola profilda).
+
+{CONTACT}
+
+#office #word {TAGS}""")
+
+# 25.12 13:00 — viktorina
+_qz = [("A", "Sizga Yangi yil sovg'asi bor! Havolani oching", "Soxta sayt — karta ma'lumoti"),
+       ("B", "GIF ochilmadi. Ko'rish uchun yangilanish o'rnating", "Yangilanish emas — virus"),
+       ("C", "Archa va o'yinchoq juda arzon! Pulni oldindan to'lang", "Pul ketadi, sotuvchi yo'qoladi")]
+new_reel("33_yangi_yil_viktorina", F.RED, ("clip5.mp4", 1.0), (120, 0), [
+    dict(type="hook2", enter="drop", badge="BILASIZMI?", lines=[("QAYSI XABAR", None), ("XAVFLI?", F.RED)], sub="Javobi oxirida", size=130),
+    dict(type="quiz", mode="show", h="Telegram'ga xabar keldi", opts=_qz, len=5.0),
+    dict(type="quiz", mode="count", h="Qaysi biri firibgar?", opts=_qz, len=3.0),
+    dict(type="quiz", mode="answer", h="UCHALASI HAM!", opts=_qz, len=5.0),
+    dict(type="cta2", ask="Shubhali havolani ochmang", main="Oldindan pul o'tkazmang. Kompyuter himoyasi:", tags=SITE)],
+  ["Qaysi xabar xavfli? Javobi oxirida.",
+   "Birinchi xabar: sizga sovg'a bor, havolani oching. Ikkinchi xabar: gif ochilmadi, yangilanish o'rnating. Uchinchi xabar: archa juda arzon, pulni oldindan to'lang.",
+   "Qaysi biri firibgar? O'ylab ko'ring.",
+   "Uchalasi ham! Birinchisi soxta sayt. Ikkinchisi virus. Uchinchisida pul ketadi, sotuvchi yo'qoladi.",
+   "Shubhali havolani ochmang. Yaqinlaringizga yuboring!"],
+f"""Qaysi xabar xavfli: A, B yoki C? 🎄
+
+A — «Sizga Yangi yil sovg'asi bor! Havolani oching»
+B — «GIF ochilmadi, yangilanish o'rnating»
+C — «Archa juda arzon! Pulni oldindan to'lang»
+
+Javob: uchalasi ham! Kiberxavfsizlik markazi o'tgan yil dekabrida aynan shunday usullardan ogohlantirgan.
+
+1️⃣ Kutilmagan havola va faylni ochmang — tanishdan kelsa ham, avval qo'ng'iroq qilib so'rang
+2️⃣ GIF yoki rasm ko'rish uchun hech narsa o'rnatmang
+3️⃣ Notanish sotuvchiga oldindan pul o'tkazmang
+
+🔖 Saqlab qo'ying va oilangizga yuboring!
+Sizga shunday xabar kelganmi? Izohda yozing 👇
+
+{CONTACT}
+
+#firibgarlik #yangiyil {TAGS}""")
+
+# 25.12 14:30 — ikki ustunli jadval
+_tb = dict(cols=[("REZYUME", F.BLUE), ("OBYEKTIVKA", F.GOLD)], rows=[
+    ("Ko'pincha qayerga?", "Xususiy kompaniya", "Davlat tashkiloti"),
+    ("Shakli qanday?", "Erkin dizayn", "Belgilangan shakl"),
+    ("Nima muhim?", "Tajriba va ko'nikmalar", "Mehnat faoliyati va qarindoshlar")])
+new_reel("34_rezyume_yoki_obyektivka", F.BLUE, ("clip5.mp4", 3.0), (96, 4), [
+    dict(type="hook2", align="l", badge="FARQI NIMADA?", lines=[("REZYUME YOKI", None), ("OBYEKTIVKA?", F.GOLD)], sub="Adashtirmang: bular ikki xil hujjat", size=120),
+    *[dict(type="table", k=i, **_tb) for i in range(3)],
+    dict(type="cta2", ask="Ikkalasi ham bitta saytda", main="Telefondan yozing, tayyor PDF oling", tags=RESUME_PAGE)],
+  ["Rezyume yoki obyektivka? Farqini bilib oling.",
+   "Rezyumeni ko'pincha xususiy kompaniya so'raydi. Obyektivkani esa davlat tashkiloti.",
+   "Rezyumening dizayni erkin. Obyektivka belgilangan shaklda yoziladi.",
+   "Rezyumeda tajriba va ko'nikmalar muhim. Obyektivkada mehnat faoliyati va qarindoshlar haqida ma'lumot.",
+   "Ikkalasini ham saytda yozasiz. Havola profilda."],
+f"""Rezyume yoki obyektivka — farqini bilasizmi? 📋
+
+1️⃣ Qayerga: rezyume — ko'pincha xususiy kompaniyaga, obyektivka — davlat tashkilotiga
+2️⃣ Shakli: rezyume — erkin dizayn, obyektivka — belgilangan shakl
+3️⃣ Asosiysi: rezyumeda tajriba va ko'nikmalar, obyektivkada mehnat faoliyati va yaqin qarindoshlar haqida ma'lumot
+
+Maslahat: hujjat topshirishdan oldin qaysi biri kerakligini tashkilotdan so'rang.
+
+Ikkalasini ham telefondan yozish mumkin:
+👉 {RESUME_PAGE} (havola profilda)
+
+🔖 Saqlab qo'ying! Sizdan qaysi birini so'rashgan? 👇
+
+{CONTACT}
+
+#obyektivka #rezyume {TAGS}""")
+
+# 25.12 16:00 — oldin / keyin
+new_reel("35_ssd_oldin_keyin", F.LIME, ("clip1.mp4", 0.0), (108, 2), [
+    dict(type="hook2", enter="pop", badge="OLDIN / KEYIN", lines=[("ESKI NOUTBUKNI", None), ("TASHLAMANG!", F.LIME)], sub="Avval diskini tekshiring", size=124),
+    dict(type="wipe", side=0, h="Eski HDD disk", bar=("O'qish tezligi", 0.27, "~150 MB/s"), pts=["Ichida aylanuvchi disk", "Windows sekin yuklanadi", "Zarbadan qo'rqadi"], len=4.4),
+    dict(type="wipe", side=1, h="SSD disk", bar=("O'qish tezligi", 0.92, "~500 MB/s"), pts=["Aylanuvchi qismi yo'q", "Dasturlar tezroq ochiladi", "Shovqinsiz ishlaydi"], len=4.4),
+    dict(type="cta2", ask="Sizga SSD mos keladimi?", main="Arizadan so'ng usta 30 daqiqada qo'ng'iroq qiladi", tags=SITE)],
+  ["Eski noutbukni tashlamang! Avval diskini tekshiring.",
+   "Oldin: eski disk. Ichida aylanuvchi qism bor, shuning uchun Vindous sekin yuklanadi.",
+   "Keyin: es es de disk. Aylanuvchi qismi yo'q, dasturlar ancha tezroq ochiladi.",
+   "Saytda ariza qoldiring. Usta o'ttiz daqiqada qo'ng'iroq qiladi."],
+f"""Eski noutbukni tashlamang — avval diskini tekshiring 💻
+
+OLDIN — HDD: ichida aylanuvchi disk, o'qish tezligi taxminan 150 MB/s
+KEYIN — SSD (SATA): aylanuvchi qismi yo'q, taxminan 500 MB/s
+
+1️⃣ Ctrl + Shift + Esc → Unumdorlik (Производительность) → Disk
+2️⃣ U yerda «HDD» yoki «SSD» deb yozilgan
+3️⃣ HDD bo'lsa — SSD ga almashtirish noutbukni sezilarli tezlashtiradi
+
+🔖 Saqlab qo'ying!
+Sizda qaysi disk ekan? Izohda yozing 👇
+
+Saytda ariza qoldiring — usta 30 daqiqa ichida qo'ng'iroq qilib, modelingizga mos variantni aytadi (havola profilda).
+
+{CONTACT}
+
+#ssd #noutbuk {TAGS}""")
+
+# 25.12 17:30 — mif yoki haqiqat
+new_reel("36_ochgan_fayl_mif", F.GOLD, ("clip1.mp4", 2.0), (88, 1), [
+    dict(type="hook2", badge="MIF YOKI HAQIQAT?", lines=[("SAVAT", None), ("BO'SHATILDI.", None), ("FAYL TAMOMMI?", F.GOLD)], sub="Ko'pincha imkon bor", size=116),
+    dict(type="myth", claim="Savatdan o'chgan fayl butunlay yo'qoladi", fact="Ustiga yangi ma'lumot yozilmagan bo'lsa, ko'pincha tiklanadi", len=5.0),
+    dict(type="myth", claim="Tiklash dasturini shu diskning o'ziga o'rnataman", fact="Yangi yozuv faylni butunlay o'chirishi mumkin. Diskni ishlatmang!", len=5.0),
+    dict(type="cta2", ask="Muhim fayl o'chib ketdimi?", main="Diskka hech narsa yozmang, ariza qoldiring", tags=SITE)],
+  ["Savat bo'shatildi. Fayl tamommi? Ko'pincha imkon bor.",
+   "Mif: savatdan o'chgan fayl butunlay yo'qoladi. Haqiqat: ustiga yangi ma'lumot yozilmagan bo'lsa, ko'pincha tiklanadi.",
+   "Mif: tiklash dasturini shu diskka o'rnatsa bo'ladi. Haqiqat: yangi yozuv faylni butunlay o'chirishi mumkin. Diskni ishlatmang.",
+   "Muhim fayl o'chib ketdimi? Saytda ariza qoldiring."],
+f"""Savat bo'shatildi — fayl butunlay yo'qoldimi? 🗂
+
+❌ Mif: savatdan o'chgan fayl qaytmaydi
+✅ Haqiqat: ustiga yangi ma'lumot yozilmagan bo'lsa, ko'pincha tiklanadi
+
+Nima qilish kerak:
+1️⃣ Shu disk yoki fleshkani ishlatishni darhol to'xtating
+2️⃣ Unga hech narsa yuklamang va o'rnatmang — tiklash dasturini ham
+3️⃣ Imkon qadar tezroq mutaxassisga ko'rsating
+
+Muhim: SSD diskda imkoniyat ancha kam, natija har safar holatga bog'liq. Eng ishonchlisi — zaxira nusxa.
+
+🔖 Saqlab qo'ying — kerak bo'lib qoladi!
+Sizda muhim fayl o'chib ketganmi? 👇
+
+{CONTACT}
+
+#malumottiklash #fleshka {TAGS}""")
+
+# 25.12 19:00 — top-3 yirik raqamlar
+new_reel("37_windows_home_pro", F.BLUE, ("clip2.mp4", 2.0), (116, 3), [
+    dict(type="hook2", enter="drop", badge="TOP-3 FARQ", lines=[("WINDOWS", None), ("HOME YOKI PRO?", F.BLUE)], sub="Kalit olishdan oldin ko'ring", size=122),
+    dict(type="bignum", n=1, h="BitLocker", d="Diskni shifrlaydi: noutbuk o'g'irlansa ham, fayllaringiz yopiq qoladi"),
+    dict(type="bignum", n=2, h="Masofadan kirish", d="Remote Desktop: ishdagi kompyuteringizga boshqa joydan ulanasiz"),
+    dict(type="bignum", n=3, h="Windows Sandbox", d="Shubhali dasturni alohida, xavfsiz muhitda sinab ko'rasiz"),
+    dict(type="cta2", ask="Uyga — Home,\nishga — Pro", main="Kalit to'lovdan so'ng darhol, kabinetda saqlanadi", tags=SITE)],
+  ["Vindous Houm yoki Pro? Uchta farqi bor.",
+   "Birinchi: Bitloker. Diskni shifrlaydi. Noutbuk o'g'irlansa ham, fayllar yopiq qoladi.",
+   "Ikkinchi: masofadan kirish. Ishdagi kompyuteringizga boshqa joydan ulanasiz.",
+   "Uchinchi: Sendboks. Shubhali dasturni alohida muhitda sinaysiz.",
+   "Uyga Houm, ishga Pro. Kalit saytda, to'lovdan so'ng darhol."],
+f"""Windows Home yoki Pro — qaysi biri kerak? 🪟
+
+Pro'da bor, Home'da yo'q:
+1️⃣ BitLocker — diskni to'liq shifrlash va boshqarish
+2️⃣ Remote Desktop — kompyuteringizga masofadan ulanish
+3️⃣ Windows Sandbox — shubhali dasturni alohida muhitda sinash
+
+Xulosa: uy, o'qish va o'yin uchun odatda Home yetarli. Ish, ofis va muhim hujjatlar uchun — Pro.
+
+Versiyangizni bilish: Win + R → winver
+
+🔖 Saqlab qo'ying — kalit olishdan oldin kerak bo'ladi.
+Sizda qaysi versiya? Izohda yozing 👇
+
+Windows kaliti saytda: to'lovdan so'ng darhol beriladi va kabinetingizda saqlanadi (havola profilda).
+
+{CONTACT}
+
+#windows #windows11 {TAGS}""")
+
+# 25.12 21:15 — chizib tashlanadigan ro'yxat
+_st = ["Pasport seriyasi va raqami", "JShShIR (PINFL)", "Bank karta raqami", "Uyning to'liq manzili"]
+new_reel("38_rezyumega_yozmang", F.RED, ("clip4.mp4", 3.0), (100, 0), [
+    dict(type="hook2", align="l", enter="slide", badge="DIQQAT", lines=[("REZYUMEGA", None), ("BULARNI", None), ("YOZMANG!", F.RED)], sub="Ma'lumotingiz begonaga o'tadi", size=130),
+    dict(type="strike", h="Rezyumedan o'chiring", items=_st, ks=[0, 1], len=4.4),
+    dict(type="strike", h="Rezyumedan o'chiring", items=_st, ks=[2, 3], len=4.4),
+    dict(type="cta2", accent=F.LIME, ask="Ism, telefon va shahar yetarli", main="Xavfsiz va tartibli rezyume yozing", tags=RESUME_PAGE)],
+  ["Rezyumega bularni yozmang! Begonaga o'tib ketadi.",
+   "Pasport seriyasi va raqamini, pinfl raqamini o'chiring.",
+   "Bank karta raqami va uyning to'liq manzili ham kerak emas.",
+   "Ism, telefon va shahar yetarli. Havola profilda."],
+f"""Rezyumega bu 4 ta ma'lumotni yozmang ⛔️
+
+1️⃣ Pasport seriyasi va raqami
+2️⃣ JShShIR (PINFL)
+3️⃣ Bank karta raqami
+4️⃣ Uyning to'liq manzili
+
+Rezyume ko'p odam qo'liga tushadi. Aloqa uchun ism, telefon, e-mail va shahar yetarli. Hujjatlar ishga rasman qabul qilinayotganda, kadrlar bo'limiga topshiriladi.
+
+Eslatma: bu rezyume uchun. Obyektivka — boshqa hujjat, uni tashkilot so'ragan shaklda to'ldirasiz.
+
+Tartibli rezyume — telefondan, tayyor PDF:
+👉 {RESUME_PAGE} (havola profilda)
+
+🔖 Saqlab qo'ying va ish qidirayotgan do'stingizga yuboring 👇
+
+{CONTACT}
+
+#rezyume #vakansiya {TAGS}""")
+
+# 25.12 22:15 — telefon maketi, qadamlar
+_ic = [(90, 120, 220), (52, 170, 120), (230, 150, 50), (150, 100, 220)]
+new_reel("39_telegram_passkey", F.LIME, ("clip5.mp4", 0.0), (94, 4), [
+    dict(type="hook2", enter="pop", badge="TELEGRAM SIRI", lines=[("SMS KODSIZ", F.LIME), ("KIRISH MUMKIN", None)], sub="Barmoq izi yoki Face ID bilan", size=122),
+    dict(type="phone", num="1 / 3", h="Sozlamalarga kiring", title="Sozlamalar", tap=1,
+         rows=[("Bildirishnomalar", _ic[0]), ("Maxfiylik va xavfsizlik", _ic[1]), ("Ma'lumotlar va xotira", _ic[2]), ("Qurilmalar", _ic[3])]),
+    dict(type="phone", num="2 / 3", h="Passkeys'ni tanlang", title="Maxfiylik va xavfsizlik", tap=2,
+         rows=[("Ikki bosqichli tekshiruv", _ic[0]), ("Kod-parol", _ic[2]), ("Passkeys", _ic[1]), ("Bloklanganlar", _ic[3])]),
+    dict(type="phone", num="3 / 3", h="Tasdiqlang", title="Passkey yaratish", big="Barmoq izi, Face ID yoki PIN"),
+    dict(type="cta2", ask="Raqamingiz faol tursin!", main="Passkey bo'lsa ham, SIM-karta sizda bo'lsin", tags=SITE)],
+  ["Telegramga es em es kodsiz kirish mumkin!",
+   "Birinchi: sozlamalarga kiring va maxfiylik va xavfsizlik bo'limini oching.",
+   "Ikkinchi: Paskis bo'limini tanlang.",
+   "Uchinchi: barmoq izi, Feys aydi yoki pin kod bilan tasdiqlang.",
+   "Lekin raqamingiz faol tursin. Saqlab qo'ying!"],
+f"""Telegram'ga SMS kodsiz kirish — Passkey 🔑
+
+1️⃣ Sozlamalar → Maxfiylik va xavfsizlik
+2️⃣ Passkeys bo'limi → yangi passkey yarating
+3️⃣ Barmoq izi, Face ID yoki PIN bilan tasdiqlang
+
+Endi akkauntga kirishda SMS kutmaysiz: kalit telefoningizda saqlanadi.
+
+⚠️ Telegram ogohlantiradi: passkey bo'lsa ham, akkaunt sizdagi faol raqamga ulangan bo'lishi kerak.
+Bo'lim ko'rinmasa — Telegram'ni yangilang. Menyu nomlari ilova tiliga qarab farq qilishi mumkin.
+
+🔖 Saqlab qo'ying! Siz passkey'ni yoqqanmisiz? 👇
+
+Telefon va kompyuterni sozlash bo'yicha yordam — saytda (havola profilda).
+
+{CONTACT}
+
+#telegram #passkey {TAGS}""")
+
 # ─── Брендовый стиль владельца (assets/brand): кинематографичный фон в крючке + фирменная концовка ───
 HOOK_BG = {
     "01_kompyuter_tezlashtirish": ("clip1.mp4", 0.0),
@@ -241,6 +568,7 @@ HOOK_BG = {
     "07_rezyume_onlayn": ("clip4.mp4", 8.5),
     "08_virus_belgilari": ("clip1.mp4", 2.0),
 }
+HOOK_BG.update({_r["slug"]: _r["hook_bg"] for _r in REELS if "hook_bg" in _r})
 OUTRO = {"src": "clip1.mp4", "from": 6.6, "dim": 0.0}   # «LITSENZIYALI DASTURLAR» + телефон, Telegram, WhatsApp
 OUTRO_LEN = 3.0
 CTA_LEN = 2.4
@@ -249,9 +577,9 @@ def brandify(r, hook_bg=None):
     """Крючок поверх размытого брендового клипа, короткий CTA «saqlab qo'ying», затем фирменная концовка."""
     scenes = r["scenes"]
     src, frm = hook_bg or HOOK_BG.get(r["slug"], ("clip1.mp4", 0.0))
-    scenes[0]["bg"] = {"src": src, "from": frm, "blur": 14, "dim": 0.55}
+    scenes[0]["bg"] = {"src": src, "from": frm, "blur": 14, "dim": 0.70 if "accent" in r else 0.55}
     cta = scenes[-1]
-    cta["t1"] = cta["t0"] + CTA_LEN
+    cta["t1"] = cta["t0"] + cta.get("len", CTA_LEN)
     scenes.append({"type": "clip", "t0": cta["t1"], "t1": cta["t1"] + OUTRO_LEN, "bg": dict(OUTRO)})
     r["dur"] = cta["t1"] + OUTRO_LEN
     return r
@@ -1084,3 +1412,6 @@ VOICE.update({
         "Uchinchi: joylashuvni faqat kerak bo'lganda yoqing. Fonda doim ishlasa, quvvat ketadi.",
         SAVE, OUTRO_VO],
 })
+
+# озвучка роликов новых форматов хранится в самой спецификации (voice), концовка добавляется здесь
+VOICE.update({_r["slug"]: _r["voice"] + [OUTRO_VO] for _r in REELS if "voice" in _r})

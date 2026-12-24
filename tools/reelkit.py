@@ -242,7 +242,7 @@ def frame(spec, t):
         if s["t0"] <= t < s.get("t1", spec["dur"] + 1):
             SCENES[s["type"]](img, t, s)
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, W, 12], fill=(20, 32, 48)); d.rectangle([0, 0, W * clamp(t / spec["dur"]), 12], fill=GREEN)
+    d.rectangle([0, 0, W, 12], fill=(20, 32, 48)); d.rectangle([0, 0, W * clamp(t / spec["dur"]), 12], fill=spec.get("accent", GREEN))
     return img.convert("RGB")
 
 def render(spec, out, audio=None):
