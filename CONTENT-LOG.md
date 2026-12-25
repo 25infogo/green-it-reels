@@ -63,3 +63,9 @@
 | 26.12 19:00 | 47_office_kaliti | Как купить ключ Office на сайте | Ertaga hisobot, Office esa yo'qmi? | Карточка услуги (service, новый) | зелёный, beat 114/2 | clip4 | green-it-service.uz (лицензии) |
 | 26.12 21:15 | 48_soxta_vakansiya | 3 признака поддельной вакансии | Bu vakansiya soxta bo'lishi mumkin! | Топ-3 с крупными цифрами (bignum) | золотой, beat 94/3 | clip4 | /resume |
 | 26.12 22:15 | 49_hol_telefon | Мокрый телефон: без риса, фена и зарядки | Telefon qorga tushdimi? Guruch emas! | Вычёркивание списка (strike) | красный, beat 86/1 | clip5 | green-it-service.uz |
+
+### Проверка 25.12.2026 (по Metricool)
+- Бесплатный тариф Metricool: 20 опубликованных постов в календарный месяц (каждая сеть считается отдельно, Stories и YouTube тоже). Перед сборкой десятки считать PUBLISHED за месяц.
+- Из-за этого лимита 24–30.11 НЕ вышли в Instagram: 05_wifi_sekin, 11_rezyume_telefondan, 06_windows_tugmalar, 08_virus_belgilari, 18_windows_himoya, 12_printer_chop_etmayapti, 29_telefon_batareya, 16_wifi_himoya.
+- Фактические даты: 19_word_tiklash 01.12, 13_kartrij_tejash 04.12, 15_telefon_sekin 07.12, 17_masofaviy_yordam 10.12.
+- Лидеры с 19.11: 02_litsenziya_tekshirish (3 826 просмотров, 48 сохранений, 71 репост), 15_telefon_sekin (1 042, 11, 10).
