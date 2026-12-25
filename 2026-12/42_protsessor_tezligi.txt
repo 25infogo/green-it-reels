@@ -1,0 +1,24 @@
+Protsessor tezligi past ko'rinyaptimi? Vahima qilmang 🧠
+
+Windows 11'da Vazifalar dispetcheri (Диспетчер задач) protsessor tezligini bitta raqamda «qotib qolgan» holda ko'rsatishi mumkin.
+
+A — Protsessor buzilgan
+B — Windows xato ko'rsatyapti
+C — Virus bor
+
+Javob: B. Microsoft tasdiqlagan: bu 2026-yil 19-noyabrdagi va undan keyingi yangilanishlardan so'ng paydo bo'lgan ko'rsatish xatosi. Haqiqiy tezlikka ta'sir qilmaydi.
+
+1️⃣ Protsessorni almashtirishga shoshilmang
+2️⃣ Windows yangilanishlarini o'chirmang — tuzatish keyingi yangilanishda keladi
+3️⃣ Kompyuter amalda ham qotayotgan bo'lsa — sababi boshqa, tekshirtiring
+
+🔖 Saqlab qo'ying!
+Sizda nechta GHz ko'rsatyapti? Izohda yozing 👇
+
+Saytda ariza qoldiring — usta 30 daqiqa ichida qo'ng'iroq qiladi (havola profilda).
+
+Kompyuter ta'mirlash, Windows o'rnatish, litsenziya — Green IT, Qorovulbozor
+📞 +998 91 448 23 88
+🌐 green-it-service.uz
+
+#windows11 #protsessor #kompyuterustasi #qorovulbozor #buxoro

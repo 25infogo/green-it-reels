@@ -239,13 +239,13 @@ CTA_NEW = 3.2
 def new_reel(slug, accent, hook_bg, beat, scenes, voice, caption):
     """Сцены перечисляются без времени (len — базовая длина, растягивается под озвучку); accent раздаётся всем сценам.
     Соседние сцены одного «накопительного» формата (чек-лист, таблица, список, викторина) идут без затухания."""
-    t = 0.0; keep = ("checklist", "table", "strike", "quiz")
+    t = 0.0; keep = ("checklist", "table", "strike", "quiz", "story")
     for i, s in enumerate(scenes):
         L = s.get("len", CTA_NEW if s["type"] == "cta2" else 3.0 if s["type"] == "hook2" else 3.6)
         s["t0"], s["t1"] = round(t, 3), round(t + L, 3); t += L
         s.setdefault("accent", accent)
         if s["type"] == "cta2": s["len"] = L
-        if i and s["type"] in keep and scenes[i - 1]["type"] == s["type"]:
+        if i and s["type"] in keep and scenes[i - 1]["type"] == s["type"] and not (s["type"] == "story" and scenes[i - 1]["mode"] == "problem"):
             s["hold_in"] = True; scenes[i - 1]["hold_out"] = True
         if i and s["type"] == "wipe" and scenes[i - 1]["type"] == "wipe": s["prev"] = scenes[i - 1]
     REELS.append(dict(slug=slug, dur=t, accent=accent, hook_bg=hook_bg, beat=beat, scenes=scenes, voice=voice, caption=caption))
@@ -556,6 +556,336 @@ Telefon va kompyuterni sozlash bo'yicha yordam — saytda (havola profilda).
 {CONTACT}
 
 #telegram #passkey {TAGS}""")
+
+# ─── 26.12.2026 ───
+# 26.12 08:30 — mif yoki haqiqat
+new_reel("40_windows10_2027", F.BLUE, ("clip2.mp4", 2.0), (98, 3), [
+    dict(type="hook2", align="l", enter="slide", badge="MIF YOKI HAQIQAT?", lines=[("WINDOWS 10", F.BLUE), ("ENDI ESKIRIB", None), ("QOLDIMI?", None)], sub="Yangi muddat e'lon qilingan", size=122),
+    dict(type="myth", claim="Windows 10 endi yangilanmaydi", fact="ESU dasturi bilan himoya yangilanishlari 2027-yil 12-oktabrgacha beriladi", len=5.0),
+    dict(type="myth", claim="Yangilanishlar o'zi kelaveradi", fact="Ro'yxatdan o'tish kerak: Sozlamalar → Windows Update → Enroll now", len=5.0),
+    dict(type="cta2", ask="Litsenziyali Windows kerakmi?", main="Kalit to'lovdan so'ng darhol, kabinetda saqlanadi", tags=SITE)],
+  ["Vindous o'n eskirib qoldimi? Yangi muddat e'lon qilingan.",
+   "Mif: Vindous o'n endi yangilanmaydi. Haqiqat: maxsus dastur bilan himoya yangilanishlari ikki ming yigirma yettinchi yil oktabrgacha beriladi.",
+   "Mif: yangilanishlar o'zi kelaveradi. Haqiqat: ro'yxatdan o'tish kerak. Sozlamalarda Vindous yangilanish bo'limini oching.",
+   "Litsenziyali Vindous kerakmi? Kalit saytda, to'lovdan so'ng darhol."],
+f"""Windows 10 hali ishlatasizmi? Yangilanish 2027-yilgacha uzaytirilgan 🪟
+
+❌ Mif: Windows 10 endi umuman yangilanmaydi
+✅ Haqiqat: Microsoft'ning ESU dasturi bilan himoya yangilanishlari 2027-yil 12-oktabrgacha beriladi
+
+Qanday yoqiladi:
+1️⃣ Windows 10 22H2 versiyasi va oxirgi yangilanishlar o'rnatilgan bo'lsin
+2️⃣ Sozlamalar → Yangilanish va xavfsizlik → Windows Update
+3️⃣ «Enroll now» tugmasini bosing, Microsoft hisobi bilan kiring va usulni tanlang
+
+Tugma ko'rinmasa — avval barcha yangilanishlarni o'rnating.
+
+🔖 Saqlab qo'ying va Windows 10 ishlatadigan tanishingizga yuboring!
+Sizda Windows 10 mi yoki 11? 👇
+
+Windows kaliti saytda: to'lovdan so'ng darhol beriladi va kabinetingizda saqlanadi (havola profilda).
+
+{CONTACT}
+
+#windows10 #windows {TAGS}""")
+
+# 26.12 10:00 — muammo → yechim
+_sv = [("Amaliyot", "Qayerda va nima qilgansiz"), ("Loyihalar", "Diplom ishi, sayt, tadbir"),
+       ("Kurs va sertifikat", "Nomi va yili"), ("Ko'nikmalar", "Dasturlar va tillar")]
+new_reel("41_tajribasiz_rezyume", F.LIME, ("clip4.mp4", 8.5), (110, 2), [
+    dict(type="hook2", enter="pop", badge="MUAMMO → YECHIM", lines=[("TAJRIBA YO'Q.", None), ("REZYUMEGA", None), ("NIMA YOZAMAN?", F.LIME)], sub="Birinchi ishingiz uchun", size=112),
+    dict(type="story", mode="problem", text="«Ish tajribasi» bo'limi bo'sh qoldi", note="Bitiruvchi yoki talabada bu oddiy holat"),
+    dict(type="story", mode="solve", h="Bo'sh joyga shularni yozing", items=_sv, ks=[0, 1]),
+    dict(type="story", mode="solve", h="Bo'sh joyga shularni yozing", items=_sv, ks=[2, 3]),
+    dict(type="cta2", ask="Birinchi rezyume — bugun", main="Telefondan yozing, tayyor PDF oling", tags=RESUME_PAGE)],
+  ["Tajriba yo'q. Rezyumega nima yozaman?",
+   "Muammo: ish tajribasi bo'limi bo'sh qoldi. Bitiruvchi yoki talabada bu oddiy holat.",
+   "Yechim: amaliyotni yozing, qayerda va nima qilgansiz. Keyin loyihalaringizni: diplom ishi yoki tadbir.",
+   "Kurs va sertifikatlarni qo'shing. Oxirida ko'nikmalar: dasturlar va tillar.",
+   "Birinchi rezyumeni bugun yozing. Havola profilda."],
+f"""Tajribasiz rezyume: bo'sh joyga nima yoziladi? 🎓
+
+Muammo: «Ish tajribasi» bo'limi bo'sh.
+Yechim — shu 4 narsani yozing:
+
+1️⃣ Amaliyot: qayerda, qancha vaqt, nima qilgansiz
+2️⃣ Loyihalar: diplom ishi, sayt, tadbir, ko'ngillilik
+3️⃣ Kurs va sertifikatlar: nomi va yili
+4️⃣ Ko'nikmalar: qaysi dastur va tillarni bilasiz
+
+Muhim: faqat haqiqatni yozing — suhbatda albatta so'rashadi.
+
+👉 {RESUME_PAGE} (havola profilda) — telefondan yozing, tayyor PDF oling
+
+🔖 Saqlab qo'ying va talaba do'stingizga yuboring!
+Siz birinchi ishingizni qanday topgansiz? 👇
+
+{CONTACT}
+
+#rezyume #talaba {TAGS}""")
+
+# 26.12 11:30 — viktorina, bitta to'g'ri javob
+_qc = [("A", "Protsessor buzilgan", "Yo'q, tezligi o'zgarmagan"),
+       ("B", "Windows tezlikni xato ko'rsatyapti", "To'g'ri! Microsoft tasdiqlagan"),
+       ("C", "Kompyuterda virus bor", "Yo'q, sababi virus emas")]
+new_reel("42_protsessor_tezligi", F.GOLD, ("clip1.mp4", 2.0), (122, 0), [
+    dict(type="hook2", enter="drop", badge="BILASIZMI?", lines=[("PROTSESSOR", None), ("SEKINLASHIB", None), ("QOLDIMI?", F.GOLD)], sub="Javobi oxirida", size=120),
+    dict(type="quiz", mode="show", right=1, h="Yangilanishdan keyin tezlik past ko'rinyapti", opts=_qc, len=4.6),
+    dict(type="quiz", mode="count", right=1, h="Sababi nima?", opts=_qc, len=3.0),
+    dict(type="quiz", mode="answer", right=1, h="JAVOB: B", opts=_qc, len=4.6),
+    dict(type="cta2", ask="Kompyuter rostdan sekinmi?", main="Arizadan so'ng usta 30 daqiqada qo'ng'iroq qiladi", tags=SITE)],
+  ["Protsessor sekinlashib qoldimi? Javobi oxirida.",
+   "Vindous yangilandi va protsessor tezligi past ko'rinyapti. Protsessor buzilganmi, Vindous xato ko'rsatyaptimi yoki virusmi?",
+   "Sababi nima? O'ylab ko'ring.",
+   "Ikkinchi javob to'g'ri! Vindous tezlikni xato ko'rsatyapti. Buni Maykrosoft tasdiqlagan. Protsessor sog'lom.",
+   "Kompyuter rostdan sekinmi? Saytda ariza qoldiring."],
+f"""Protsessor tezligi past ko'rinyaptimi? Vahima qilmang 🧠
+
+Windows 11'da Vazifalar dispetcheri (Диспетчер задач) protsessor tezligini bitta raqamda «qotib qolgan» holda ko'rsatishi mumkin.
+
+A — Protsessor buzilgan
+B — Windows xato ko'rsatyapti
+C — Virus bor
+
+Javob: B. Microsoft tasdiqlagan: bu 2026-yil 19-noyabrdagi va undan keyingi yangilanishlardan so'ng paydo bo'lgan ko'rsatish xatosi. Haqiqiy tezlikka ta'sir qilmaydi.
+
+1️⃣ Protsessorni almashtirishga shoshilmang
+2️⃣ Windows yangilanishlarini o'chirmang — tuzatish keyingi yangilanishda keladi
+3️⃣ Kompyuter amalda ham qotayotgan bo'lsa — sababi boshqa, tekshirtiring
+
+🔖 Saqlab qo'ying!
+Sizda nechta GHz ko'rsatyapti? Izohda yozing 👇
+
+Saytda ariza qoldiring — usta 30 daqiqa ichida qo'ng'iroq qiladi (havola profilda).
+
+{CONTACT}
+
+#windows11 #protsessor {TAGS}""")
+
+# 26.12 13:00 — oldin / keyin
+new_reel("43_kuler_chang", F.BLUE, ("clip1.mp4", 0.0), (90, 4), [
+    dict(type="hook2", align="l", enter="slide", badge="OLDIN / KEYIN", lines=[("KULER", None), ("SAMOLYOTDEK", None), ("GUVILLAYAPTIMI?", F.BLUE)], sub="Ko'pincha sababi — chang", size=112),
+    dict(type="wipe", side=0, h="Ichi chang bosgan", bar=("Kuler shovqini", 0.92, "baland"), pts=["Havo o'tmaydi, korpus qiziydi", "Kuler to'xtovsiz aylanadi", "Og'ir dasturlar qotadi"], len=4.4),
+    dict(type="wipe", side=1, h="Tozalandi, yangi termopasta", bar=("Kuler shovqini", 0.32, "past"), pts=["Issiqlik erkin chiqadi", "Kuler sokinroq ishlaydi", "Qizib o'chib qolish kamayadi"], len=4.4),
+    dict(type="cta2", ask="Oxirgi marta qachon tozalangan?", main="Arizadan so'ng usta 30 daqiqada qo'ng'iroq qiladi", tags=SITE)],
+  ["Kompyuter kuleri samolyotdek guvillayaptimi? Ko'pincha sababi chang.",
+   "Oldin: ichini chang bosgan. Havo o'tmaydi, korpus qiziydi, og'ir dasturlar qotadi.",
+   "Keyin: tozalandi va yangi termopasta surildi. Issiqlik erkin chiqadi, kuler sokinroq ishlaydi.",
+   "Oxirgi marta qachon tozalangan? Saytda ariza qoldiring."],
+f"""Kompyuter kuleri guvillayaptimi? Ko'pincha sababi — chang 🌀
+
+OLDIN: havo o'tmaydi, korpus qiziydi, kuler to'xtovsiz aylanadi
+KEYIN: tozalash + yangi termopasta — issiqlik erkin chiqadi, kuler sokinroq ishlaydi
+
+Uyda nima qilish mumkin:
+1️⃣ Havo teshiklarini to'sib qo'ymang, devorga taqab qo'ymang
+2️⃣ Tizim blokini gilam ustiga qo'ymang — changni tortadi
+3️⃣ Tajribangiz bo'lmasa, noutbukni o'zingiz ochmang: shleyf va qisqichlar oson sinadi
+
+🔖 Saqlab qo'ying!
+Kompyuteringiz oxirgi marta qachon tozalangan? 👇
+
+Saytda ariza qoldiring — usta 30 daqiqa ichida qo'ng'iroq qiladi (havola profilda).
+
+{CONTACT}
+
+#kompyutertozalash #termopasta {TAGS}""")
+
+# 26.12 14:30 — Xato / To'g'ri
+new_reel("44_rezyume_konikmalar", F.LIME, ("clip3.mp4", 4.5), (106, 1), [
+    dict(type="hook2", enter="pop", badge="XATO / TO'G'RI", lines=[("«MAS'ULIYATLIMAN»", None), ("DEB YOZMANG!", F.LIME)], sub="Ko'nikmani dalil bilan yozing", size=116),
+    dict(type="split", h="Dasturlar", bad="Kompyuterni bilaman", good="Excel: jadval, formula, oylik hisobot"),
+    dict(type="split", h="Tillar", bad="Rus tili: yaxshi", good="Rus tili: B1, mijoz bilan gaplashaman"),
+    dict(type="split", h="Shaxsiy sifatlar", bad="Mas'uliyatli va tirishqoq", good="2 yil kassada ishladim, kamomadsiz"),
+    dict(type="cta2", ask="Ko'nikmangizni to'g'ri yozing", main="Telefondan to'ldiring, tayyor PDF oling", tags=RESUME_PAGE)],
+  ["Rezyumega mas'uliyatliman deb yozmang! Dalil bilan yozing.",
+   "Kompyuterni bilaman, bu xato. To'g'risi: Eksel, jadval, formula va oylik hisobot.",
+   "Rus tili yaxshi, bu ham xato. Darajasini va nima qila olishingizni yozing.",
+   "Mas'uliyatli va tirishqoq so'zlari o'rniga natijani yozing. Masalan: ikki yil kassada kamomadsiz ishladim.",
+   "Ko'nikmangizni to'g'ri yozing. Havola profilda."],
+f"""Ko'nikmalar bo'limi: qanday yozish kerak? ✍️
+
+❌ «Kompyuterni bilaman» → ✅ «Excel: jadval, formula, oylik hisobot»
+❌ «Rus tili: yaxshi» → ✅ «Rus tili: B1, mijoz bilan gaplashaman»
+❌ «Mas'uliyatli va tirishqoq» → ✅ «2 yil kassada ishladim, kamomadsiz»
+
+Qoida oddiy:
+1️⃣ Dastur yoki tilning nomini yozing
+2️⃣ Darajasini ko'rsating
+3️⃣ Unda nima qila olishingizni qo'shing
+
+Bular — namuna. O'zingizniki haqiqiy bo'lsin: suhbatda tekshirishadi.
+
+👉 {RESUME_PAGE} (havola profilda)
+
+🔖 Saqlab qo'ying — rezyume yozayotganda ochasiz.
+Sizning eng kuchli ko'nikmangiz qaysi? Izohda yozing 👇
+
+{CONTACT}
+
+#rezyume #ishqidirish {TAGS}""")
+
+# 26.12 16:00 — chek-list
+_cl = [("Ekran", "Oq va qora fonda dog' yo'qmi?"), ("Klaviatura va portlar", "Har bir tugma va USB'ni sinang"),
+       ("Batareya", "Zaryadkasiz 15 daqiqa ishlating"), ("Wi-Fi, kamera, ovoz", "Hammasini yoqib ko'ring")]
+new_reel("45_ishlatilgan_noutbuk", F.GOLD, ("clip3.mp4", 0.0), (102, 2), [
+    dict(type="hook2", align="l", enter="drop", badge="CHEK-LIST", lines=[("ISHLATILGAN", None), ("NOUTBUK", F.GOLD), ("OLYAPSIZMI?", None)], sub="Pul berishdan oldin 4 tekshiruv", size=120),
+    *[dict(type="checklist", h="Sotuvchi oldida tekshiring", items=_cl, k=i, len=3.0) for i in range(4)],
+    dict(type="cta2", ask="Shubhangiz bormi?", main="Saytda yozing, usta 30 daqiqada qo'ng'iroq qiladi", tags=SITE)],
+  ["Ishlatilgan noutbuk olyapsizmi? Pul berishdan oldin tekshiring.",
+   "Birinchi: ekran. Oq va qora fonda dog' bormi, qarang.",
+   "Ikkinchi: klaviatura va portlar. Har bir tugmani bosib ko'ring.",
+   "Uchinchi: batareya. Zaryadkasiz o'n besh daqiqa ishlating.",
+   "To'rtinchi: Vay-Fay, kamera va ovozni yoqib ko'ring.",
+   "Shubhangiz bormi? Saytda yozing, usta qo'ng'iroq qiladi."],
+f"""Ishlatilgan noutbuk olishdan oldin 4 ta tekshiruv 💻
+
+1️⃣ Ekran: oq va qora rasm oching — dog', chiziq, yonib qolgan nuqta yo'qmi?
+2️⃣ Klaviatura va portlar: har bir tugmani va USB'ni sinang
+3️⃣ Batareya: zaryadkasiz 15 daqiqa ishlating, foiz keskin tushmasin
+4️⃣ Wi-Fi, kamera, ovoz: hammasini yoqib ko'ring
+
+Yana bir maslahat: sotuvchi o'z Microsoft hisobidan chiqsin, BIOS'da parol qolmaganini tekshiring.
+
+🔖 Saqlab qo'ying va noutbuk qidirayotgan do'stingizga yuboring!
+Siz yangi olasizmi yoki ishlatilganmi? 👇
+
+Savolingiz bo'lsa, saytda ariza qoldiring — usta 30 daqiqa ichida qo'ng'iroq qiladi (havola profilda).
+
+{CONTACT}
+
+#noutbuk #noutbukolish {TAGS}""")
+
+# 26.12 17:30 — telefon maketi, qadamlar
+new_reel("46_havola_tekshirish", F.BLUE, ("clip5.mp4", 1.0), (118, 3), [
+    dict(type="hook2", enter="slide", badge="3 QADAM", lines=[("HAVOLA KELDIMI?", None), ("OCHMANG,", F.BLUE), ("TEKSHIRING!", F.BLUE)], sub="Rasmiy xizmat bor", size=114),
+    dict(type="phone", num="1 / 3", h="Ustiga bosmang", title="Yangi xabar",
+         rows=[("Sizga sovg'a bor!", _ic[2]), ("Shoshiling: 10 daqiqa", _ic[2]), ("sovga-olish...", F.RED)]),
+    dict(type="phone", num="2 / 3", h="Bosib turing, nusxa oling", title="Havola", tap=1,
+         rows=[("Ochish", F.RED), ("Nusxa olish", _ic[1]), ("Ulashish", _ic[0])]),
+    dict(type="phone", num="3 / 3", h="Xavfsizlink.uz'da tekshiring", title="Nimani tekshirasiz?", tap=0,
+         rows=[("Havola", _ic[1]), ("Fayl", _ic[0]), ("QR-kod", _ic[3])]),
+    dict(type="cta2", ask="Ochib yubordingizmi?", main="Virusni tozalaymiz — ariza qoldiring", tags=SITE)],
+  ["Havola keldimi? Ochmang, avval tekshiring!",
+   "Birinchi: ustiga bosmang. Sovg'a va shoshiling degan so'zlar tuzoq bo'lishi mumkin.",
+   "Ikkinchi: havolani bosib turing va nusxa oling.",
+   "Uchinchi: Xavfsiz link saytiga qo'ying. U havola, fayl va QR kodni tekshiradi.",
+   "Ochib yubordingizmi? Virusni tozalaymiz, saytda ariza qoldiring."],
+f"""Shubhali havolani ochmasdan tekshirish — 3 qadam 🔍
+
+1️⃣ Ustiga bosmang: «sovg'a», «shoshiling» — odatiy tuzoq
+2️⃣ Havolani bosib turing → Nusxa olish
+3️⃣ Xavfsizlink.uz'da tekshiring — bu xizmatni Kiberxavfsizlik markazi tavsiya qiladi: havola, fayl va QR-kodlarni tekshiradi
+
+Yangilik: 18-dekabr kuni Kun.uz o'z nomidan ochilgan soxta Telegram kanallari haqida ogohlantirdi — ular rasmga o'xshatib nomlangan zararli fayl tarqatgan. Kanal manzili va tasdiq belgisiga qarang.
+
+Eslatma: tekshiruv «toza» desa ham, karta ma'lumoti va SMS-kodni kiritmang.
+
+🔖 Saqlab qo'ying va ota-onangizga yuboring!
+Sizga oxirgi marta qanday havola kelgan? 👇
+
+Kompyuterga virus tushgan bo'lsa — saytda ariza qoldiring (havola profilda).
+
+{CONTACT}
+
+#kiberxavfsizlik #firibgarlik {TAGS}""")
+
+# 26.12 19:00 — xizmat kartochkasi
+new_reel("47_office_kaliti", F.LIME, ("clip4.mp4", 7.5), (114, 2), [
+    dict(type="hook2", align="l", enter="pop", badge="SAYTDAGI XIZMAT", lines=[("ERTAGA HISOBOT,", None), ("OFFICE ESA", None), ("YO'QMI?", F.LIME)], sub="Uydan chiqmasdan hal bo'ladi", size=108),
+    dict(type="service", url=SITE, h="Office litsenziyasi", rows=[(None, "Word, Excel, PowerPoint"), (None, "Kalit darhol beriladi"), (None, "Kabinetda saqlanadi")], btn="Buyurtma berish", len=4.4),
+    dict(type="service", url=SITE, h="Qanday olinadi?", rows=[("1", "Litsenziyani tanlang"), ("2", "Onlayn to'lang"), ("3", "Kalitni Office'ga kiriting")], btn="Tayyor", len=4.4),
+    dict(type="cta2", ask="Office bugun kerakmi?", main="Kalit to'lovdan so'ng darhol beriladi", tags=SITE)],
+  ["Ertaga hisobot, Ofis esa yo'qmi? Uydan chiqmasdan hal bo'ladi.",
+   "Saytda Ofis litsenziyasi bor: Vord, Eksel va Pauer Point. Kalit darhol beriladi va kabinetingizda saqlanadi.",
+   "Litsenziyani tanlang, onlayn to'lang va kalitni Ofisga kiriting. Tayyor.",
+   "Ofis bugun kerakmi? Havola profilda."],
+f"""Office litsenziyasi — uydan chiqmasdan 📊
+
+Ertaga hisobot yoki taqdimot, Word esa ochilmayaptimi?
+
+1️⃣ Saytga kiring va litsenziyani tanlang
+2️⃣ Onlayn to'lang — kalit darhol beriladi
+3️⃣ Kalitni Office'ga kiriting
+
+Kalit kabinetingizda saqlanadi: Windows qayta o'rnatilsa ham, uni qidirib yurmaysiz.
+
+O'zingiz o'rnata olmasangiz — masofadan yordam beramiz.
+
+👉 {SITE} (havola profilda)
+
+🔖 Saqlab qo'ying — kerak bo'lib qoladi!
+Siz ko'proq Word ishlatasizmi yoki Excel? 👇
+
+{CONTACT}
+
+#office #excel {TAGS}""")
+
+# 26.12 21:15 — top-3 yirik raqamlar
+new_reel("48_soxta_vakansiya", F.GOLD, ("clip4.mp4", 3.0), (94, 3), [
+    dict(type="hook2", enter="drop", badge="TOP-3 BELGI", lines=[("BU VAKANSIYA", None), ("SOXTA BO'LISHI", F.GOLD), ("MUMKIN!", F.GOLD)], sub="Yozishdan oldin tekshiring", size=114),
+    dict(type="bignum", n=1, h="Oldindan pul", d="«Anketa», «forma» yoki «o'qish» uchun to'lov so'raydi"),
+    dict(type="bignum", n=2, h="SMS-kod so'raydi", d="Ishga olish uchun SMS-kod va karta kodi kerak emas"),
+    dict(type="bignum", n=3, h="Kompaniya noma'lum", d="Nomi ham, manzili ham yo'q — faqat Telegram profil"),
+    dict(type="cta2", ask="Ishonchli vakansiya topdingizmi?", main="Tayyor rezyume bilan yozing", tags=RESUME_PAGE)],
+  ["Bu vakansiya soxta bo'lishi mumkin! Uchta belgi.",
+   "Birinchi: oldindan pul so'raydi. Anketa, forma yoki o'qish uchun.",
+   "Ikkinchi: es em es kod so'raydi. Ishga olish uchun bu kerak emas.",
+   "Uchinchi: kompaniya noma'lum. Nomi ham, manzili ham yo'q.",
+   "Ishonchli vakansiya topdingizmi? Tayyor rezyume bilan yozing."],
+f"""Soxta vakansiyaning 3 ta belgisi 🚩
+
+1️⃣ Oldindan pul so'raydi: «anketa», «forma» yoki «o'qish» uchun
+2️⃣ SMS-kod yoki karta kodini so'raydi — ishga olish uchun ular kerak emas
+3️⃣ Kompaniya nomi va manzili yo'q, faqat Telegram profil
+
+Nima qilish kerak:
+✅ Kompaniyani internetdan toping va rasmiy raqamiga qo'ng'iroq qiling
+✅ Suhbatga ofisga boring
+✅ Pulni oldindan o'tkazmang
+
+🔖 Saqlab qo'ying va ish qidirayotgan tanishingizga yuboring!
+Sizga shunday e'lon uchraganmi? 👇
+
+Ishonchli vakansiya uchun rezyume — telefondan, tayyor PDF:
+👉 {RESUME_PAGE} (havola profilda)
+
+{CONTACT}
+
+#vakansiya #ish {TAGS}""")
+
+# 26.12 22:15 — chizib tashlanadigan ro'yxat
+_wt = ["Guruchga solish", "Fen yoki isitgich", "Zaryadga ulash", "Razyomga paxta tiqish"]
+new_reel("49_hol_telefon", F.RED, ("clip5.mp4", 0.0), (86, 1), [
+    dict(type="hook2", align="l", enter="slide", badge="QISHDA KO'P UCHRAYDI", lines=[("TELEFON", None), ("QORGA TUSHDIMI?", F.RED), ("GURUCH EMAS!", None)], sub="Bu 4 ishni qilmang", size=108),
+    dict(type="strike", h="Ho'l telefonga mumkin emas", items=_wt, ks=[0, 1], len=4.4),
+    dict(type="strike", h="Ho'l telefonga mumkin emas", items=_wt, ks=[2, 3], len=4.4),
+    dict(type="cta2", accent=F.BLUE, ask="Quruq joyda kuting", main="Yonmasa — saytda ariza qoldiring", tags=SITE)],
+  ["Telefon qorga tushdimi? Guruchga solmang!",
+   "Guruch zarralari telefonga zarar yetkazishi mumkin. Fen yoki isitgich bilan ham quritmang.",
+   "Ho'l paytida zaryadga ulamang. Razyomga paxta yoki salfetka tiqmang.",
+   "Quruq joyda kuting. Yonmasa, saytda ariza qoldiring."],
+f"""Telefon qorga yoki suvga tushdimi? Guruch emas! ❄️📱
+
+Bularni QILMANG (Apple tavsiyasi ham shunday):
+❌ Guruchga solish — mayda zarralari zarar yetkazishi mumkin
+❌ Fen, isitgich yoki siqilgan havo
+❌ Ho'l paytida zaryadga ulash
+❌ Razyomga paxta yoki salfetka tiqish
+
+To'g'risi:
+1️⃣ Kabelni uzing, telefonni artib quriting
+2️⃣ Razyomini pastga qaratib, kaftingizga yengil urib, suvni chiqaring
+3️⃣ Quruq, havo aylanadigan joyda qoldiring: zaryadlashdan oldin kamida 30 daqiqa, to'liq qurishi 24 soatgacha
+
+🔖 Saqlab qo'ying — qishda kerak bo'ladi!
+Siz ham guruchga solganmisiz? 👇
+
+Shundan keyin ham ishlamasa — saytda ariza qoldiring (havola profilda).
+
+{CONTACT}
+
+#telefon #qish {TAGS}""")
 
 # ─── Брендовый стиль владельца (assets/brand): кинематографичный фон в крючке + фирменная концовка ───
 HOOK_BG = {

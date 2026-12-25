@@ -53,3 +53,13 @@
 | 25.12 19:00 | 37_windows_home_pro | Windows Home и Pro: 3 отличия | Windows Home yoki Pro? | Топ-3 с крупными цифрами (bignum) | голубой, beat 116/3 | clip2 | green-it-service.uz (лицензии) |
 | 25.12 21:15 | 38_rezyumega_yozmang | Какие данные не писать в резюме | Rezyumega bularni yozmang! | Вычёркивание списка (strike) | красный, beat 100/0 | clip4 | /resume |
 | 25.12 22:15 | 39_telegram_passkey | Telegram Passkey: вход без SMS | SMS kodsiz kirish mumkin | Пошагово на макете телефона (phone) | зелёный, beat 94/4 | clip5 | green-it-service.uz |
+| 26.12 08:30 | 40_windows10_2027 | Windows 10: ESU, обновления безопасности до 12.10.2027, нужна регистрация | Windows 10 endi eskirib qoldimi? | Mif yoki haqiqat (myth) | голубой, beat 98/3 | clip2 | green-it-service.uz (лицензии) |
+| 26.12 10:00 | 41_tajribasiz_rezyume | Резюме без опыта: 4 вещи вместо «Ish tajribasi» | Tajriba yo'q. Rezyumega nima yozaman? | Muammo → Yechim (story, новый) | зелёный, beat 110/2 | clip4 | /resume |
+| 26.12 11:30 | 42_protsessor_tezligi | Диспетчер задач неверно показывает скорость CPU (ошибка Windows 11 после 19.11.2026) | Protsessor sekinlashib qoldimi? | Викторина с одним верным ответом (quiz, right) | золотой, beat 122/0 | clip1 | green-it-service.uz |
+| 26.12 13:00 | 43_kuler_chang | Чистка от пыли и термопаста, шум кулера | Kuler samolyotdek guvillayaptimi? | Oldin / Keyin (wipe) | голубой, beat 90/4 | clip1 | green-it-service.uz (услуги) |
+| 26.12 14:30 | 44_rezyume_konikmalar | Как писать раздел навыков в резюме | «Mas'uliyatliman» deb yozmang! | Xato / To'g'ri (split) | зелёный, beat 106/1 | clip3 | /resume |
+| 26.12 16:00 | 45_ishlatilgan_noutbuk | Проверка б/у ноутбука перед покупкой | Ishlatilgan noutbuk olyapsizmi? | Чек-лист (checklist) | золотой, beat 102/2 | clip3 | green-it-service.uz (услуги) |
+| 26.12 17:30 | 46_havola_tekshirish | Проверка ссылки, файла, QR через Xavfsizlink.uz | Havola keldimi? Ochmang, tekshiring! | Макет телефона (phone) | голубой, beat 118/3 | clip5 | green-it-service.uz |
+| 26.12 19:00 | 47_office_kaliti | Как купить ключ Office на сайте | Ertaga hisobot, Office esa yo'qmi? | Карточка услуги (service, новый) | зелёный, beat 114/2 | clip4 | green-it-service.uz (лицензии) |
+| 26.12 21:15 | 48_soxta_vakansiya | 3 признака поддельной вакансии | Bu vakansiya soxta bo'lishi mumkin! | Топ-3 с крупными цифрами (bignum) | золотой, beat 94/3 | clip4 | /resume |
+| 26.12 22:15 | 49_hol_telefon | Мокрый телефон: без риса, фена и зарядки | Telefon qorga tushdimi? Guruch emas! | Вычёркивание списка (strike) | красный, beat 86/1 | clip5 | green-it-service.uz |

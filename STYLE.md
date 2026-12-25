@@ -49,6 +49,9 @@
 | bignum | Топ-3/5 с гигантской цифрой |
 | strike | Список, который вычёркивается |
 | phone | Шаги на макете телефона |
+| quiz + right=N | Викторина с одним верным ответом (зелёный), остальные красные |
+| story | «Muammo → Yechim»: mode=problem (text, note), затем mode=solve (items, ks) |
+| service | Карточка услуги в окне сайта: url, h, rows=[(метка или None, текст)], btn |
 | cta2 | Призыв с адресом сайта: tags=SITE или RESUME_PAGE, len=3.2 |
 
 - Ролик добавляется вызовом `new_reel(slug, accent, hook_bg, beat, scenes, voice, caption)` в specs.py; время сцен считается само, под озвучку растягивается.

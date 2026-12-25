@@ -1,7 +1,7 @@
 """
 formats — дополнительные визуальные форматы Reels (дополняет reelkit, старые сцены не меняет).
 
-Сцены: hook2, split, checklist, timer, quiz, table, wipe, myth, bignum, strike, phone, cta2.
+Сцены: hook2, split, checklist, timer, quiz, table, wipe, myth, bignum, strike, phone, story, service, cta2.
 Общие поля сцены: accent=(r,g,b) — цветовой акцент ролика (подставляет specs.new_reel).
 Все моменты появления элементов заданы долями длины сцены, поэтому при озвучке растягиваются сами.
 Каждый элемент рисуется один раз в 2x и кешируется (спрайт), дальше только накладывается — быстро и сглаженно.
@@ -189,13 +189,14 @@ def quiz(img, t, s):
     for i, (lt, tx, why) in enumerate(s["opts"]):
         y = y0 + i * (h + 34); L = i % 2 == 0; x = 56 if L else W - 56 - 900
         e = at(t, s, .02 + i * .3, .35) if mode == "show" else 1
-        col = RED if mode == "answer" and at(t, s, .08 + i * .28, .05) > 0 else (70, 92, 118)
+        bad = s.get("right") is None or i != s["right"]; vc = RED if bad else LIME
+        col = vc if mode == "answer" and at(t, s, .08 + i * .28, .05) > 0 else (70, 92, 118)
         put(img, card(900, h, col, (24, 40, 60), 4, 44), x + (1 - e) * (-200 if L else 200), y, a * e)
         ox = x + (1 - e) * (-200 if L else 200)
-        put(img, badge(lt, ac if col != RED else RED, INK if col != RED else WHITE, 54), ox + 28, y + 70, a * e)
+        put(img, badge(lt, ac if col not in (RED, LIME) else col, INK if col != RED else WHITE, 54), ox + 28, y + 70, a * e)
         put(img, block(tx, FBo, 48, WHITE, 700, "l", maxlines=3 if mode != "answer" else 2), ox + 170, y + (44 if mode != "answer" else 28), a * e)
         if mode == "answer":
-            q = at(t, s, .08 + i * .28); put(img, block(why, FBo, 42, (255, 150, 150), 700, "l", maxlines=1), ox + 170, y + 164, a * q)
+            q = at(t, s, .08 + i * .28); put(img, block(why, FBo, 42, (255, 150, 150) if bad else (130, 240, 175), 700, "l", maxlines=1), ox + 170, y + 164, a * q)
     if mode == "count":
         n = 3 - min(2, int(prog(t, s["t0"], s["t1"]) * 3)); f = (prog(t, s["t0"], s["t1"]) * 3) % 1
         center(img, block(str(n), FB, 200, ac, 300), 1330, a * (1 - .5 * f), 1.25 - .3 * f)
@@ -308,6 +309,44 @@ def phone(img, t, s):
         put(img, block(s["big"], FBo, 48, WHITE, pw - 100, maxlines=3), x + 50, y + 590, a)
         q = at(t, s, .55); put(img, mark("ok", 110, LIME, INK), x + pw / 2 - 55, y + 775, a * q, .5 + .5 * ease_back(q))
 
+def story(img, t, s):
+    """Мини-история «Muammo → Yechim»: mode=problem (text, note) или solve (items — весь список, ks — номера этой сцены)."""
+    a = io(t, s)
+    if s["mode"] == "problem":
+        e = ease_back(prog(t, s["t0"], s["t0"] + .45)); center(img, badge("MUAMMO", RED, WHITE, 60), 360, a, .7 + .3 * e)
+        sp = block(s["text"], FB, 82, WHITE, 800, maxlines=4); h = sp.height + 140; y = 520
+        put(img, card(940, h, RED, (34, 16, 22)), 70, y + (1 - e) * 80, a); center(img, sp, y + 72 + (1 - e) * 80, a)
+        q = at(t, s, .4); center(img, block(s["note"], FM, 52, MUTED, 860, maxlines=3), y + h + 60, a * q)
+        q = at(t, s, .7, .4)
+        def fn(d, im): d.polygon([(10 * S, 10 * S), (110 * S, 10 * S), (60 * S, 80 * S)], fill=LIME + (255,))
+        center(img, sprite("arrow", 120, 90, fn), y + h + 260 + 14 * math.sin(t * 7), a * q); return
+    center(img, badge("YECHIM", LIME, INK, 60), 330, a); center(img, block(s["h"], FB, 66, WHITE, 940, maxlines=2), 470, a)
+    y0, st, n = 700, 190, len(s["items"]); f = []
+    for i in range(n):
+        f.append(1 if i < min(s["ks"]) else (at(t, s, .08 + .42 * s["ks"].index(i), .4) if i in s["ks"] else 0))
+    ln = int((sum(f) - 1) * st)
+    if ln > 12: put(img, card(10, ln, LIME, LIME, 1, 4, 255), 125, y0 + 50, a)
+    for i, (ti, su) in enumerate(s["items"]):
+        y = y0 + i * st; q = f[i]
+        put(img, mark("ok", 100, LIME, INK), 80, y, a * q, .5 + .5 * ease_back(q))
+        put(img, block(ti, FB, 56, WHITE, 780, "l", maxlines=1), 220 + (1 - q) * 120, y - 8, a * q)
+        put(img, block(su, FM, 44, MUTED, 780, "l", maxlines=1), 220 + (1 - q) * 120, y + 66, a * q)
+
+def service(img, t, s):
+    """Карточка услуги с сайта в окне браузера: url, h, rows=[(метка|None, текст)], btn — кнопка внизу."""
+    a = io(t, s); ac = s["accent"]; y = 330 + (1 - ease_out(prog(t, s["t0"], s["t0"] + .4))) * 90; w, h = 940, 1090
+    put(img, card(w, h, (110, 130, 152), (12, 22, 36), 4, 44, 250), 70, y, a)
+    put(img, card(w - 60, 92, (60, 78, 98), (24, 38, 56), 2, 46, 255), 100, y + 34, a)
+    put(img, card(26, 26, ac, ac, 1, 13, 255), 130, y + 67, a); put(img, block(s["url"], FBo, 42, WHITE, 760, "l", maxlines=1), 180, y + 52, a)
+    put(img, block(s["h"], FB, 76, WHITE, 840, "l", maxlines=2), 120, y + 180, a)
+    y1 = y + 200 + block(s["h"], FB, 76, WHITE, 840, "l", maxlines=2).height
+    for i, (lb, tx) in enumerate(s["rows"]):
+        e = at(t, s, .1 + i * .2, .35); yy = y1 + 20 + i * 158
+        put(img, card(w - 90, 136, ac if e > .5 else (60, 78, 98), (20, 34, 50), 3, 28), 115 + (1 - e) * 160, yy, a * e)
+        put(img, badge(lb, ac, INK, 40) if lb else mark("ok", 78, ac, INK), 142 + (1 - e) * 160, yy + 29, a * e)
+        put(img, block(tx, FBo, 48, WHITE, 680, "l", maxlines=1), 252 + (1 - e) * 160, yy + 38, a * e)
+    q = at(t, s, .7); b = badge(s["btn"], ac, INK, 50); center(img, b, y + h - 130, a * q, (.8 + .2 * ease_back(q)) * (1 + .02 * math.sin(t * 7)))
+
 def cta2(img, t, s):
     """Призыв: вопрос, действие, крупный адрес сайта, saqlab qo'ying. Всё появляется за 1.2 с."""
     lt = t - s["t0"]; ac = s["accent"]
@@ -325,5 +364,5 @@ def _tinted(fn):
         fn(img, t, s)
     return g
 for _n, _f in dict(hook2=hook2, split=split, checklist=checklist, timer=timer, quiz=quiz, table=table, wipe=wipe,
-                   myth=myth, bignum=bignum, strike=strike, phone=phone, cta2=cta2).items():
+                   myth=myth, bignum=bignum, strike=strike, phone=phone, story=story, service=service, cta2=cta2).items():
     rk.SCENES[_n] = _tinted(_f)
