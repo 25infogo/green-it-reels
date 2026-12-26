@@ -69,3 +69,11 @@
 - Из-за этого лимита 24–30.11 НЕ вышли в Instagram: 05_wifi_sekin, 11_rezyume_telefondan, 06_windows_tugmalar, 08_virus_belgilari, 18_windows_himoya, 12_printer_chop_etmayapti, 29_telefon_batareya, 16_wifi_himoya.
 - Фактические даты: 19_word_tiklash 01.12, 13_kartrij_tejash 04.12, 15_telefon_sekin 07.12, 17_masofaviy_yordam 10.12.
 - Лидеры с 19.11: 02_litsenziya_tekshirish (3 826 просмотров, 48 сохранений, 71 репост), 15_telefon_sekin (1 042, 11, 10).
+
+### Проверка 26.12.2026, 13:45 (по Metricool)
+- Лимит бесплатного тарифа исчерпан: с 25.12 22:15 каждая попытка публикации в Instagram отклоняется («You have reached your Metricool account limit»). Счётчик сбрасывается 1-го числа.
+- НЕ вышли: 39_telegram_passkey, 40_windows10_2027, 41_tajribasiz_rezyume, 42_protsessor_tezligi, 43_kuler_chang. Ролики 44–49 стоят в очереди на 26.12 14:30–22:15; при том же лимите они тоже не выйдут, статус проверить следующим запуском.
+- На 27.12 новые ролики не собирались и не ставились: публикация была бы отклонена. Темы 39–49 считаются занятыми, файлы готовы, их можно поставить заново после снятия лимита.
+- Январь: в очереди 13 публикаций YouTube (01–13.01), они тоже расходуют месячный лимит, для Instagram из 20 остаётся около 7.
+- 25.12, просмотры: 34_rezyume_yoki_obyektivka 483 (7 репостов), 37_windows_home_pro 125, 32_office_faolmi 117, 36_ochgan_fayl_mif 114; остальные пять (30, 31, 33, 35, 38) от 4 до 9.
+- Статистика Instagram в vidIQ теперь стоит 5 кредитов за вызов; бесплатно те же данные отдаёт Metricool (getAnalyticsDataByMetrics, поля IGRE*, IGEV*).
